@@ -1,0 +1,16 @@
+# Exemple d'entrée pour scripts/gen_config.py (système 2 : PME)
+switch: SW1
+router: PME-R1
+trunk_port_switch: gig0/1
+trunk_port_router: gig0/1
+dns: 192.168.30.10
+nat:
+  outside_if: gig0/0
+  outside_ip: 203.0.113.2
+  outside_mask: 255.255.255.252
+  next_hop: 203.0.113.1
+vlans:
+  - {id: 10, name: ADMIN,    network: 192.168.10.0/24, ports: ["fa0/1 - 8"]}
+  - {id: 20, name: PROD,     network: 192.168.20.0/24, ports: ["fa0/9 - 16"]}
+  - {id: 30, name: SERVEURS, network: 192.168.30.0/24, ports: ["fa0/17 - 18"], dhcp: false}
+  - {id: 99, name: MGMT,     network: 192.168.99.0/24, dhcp: false}
